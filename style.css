@@ -1,0 +1,235 @@
+/* --- VARIABLES --- */
+:root {
+    --bg-color: #ffdde1;
+    --accent: #ee9ca7;
+    --glass: rgba(255, 255, 255, 0.45);
+    --border: rgba(255, 255, 255, 0.7);
+    --text: #4a4a4a;
+    --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+body {
+    margin: 0;
+    font-family: 'Nunito', sans-serif;
+    overflow: hidden; /* Prevents scrollbar on SPA */
+    background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- BACK BUTTON --- */
+.back-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(255, 255, 255, 0.5);
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    color: #d63384;
+    font-size: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+.back-btn:hover {
+    background: white;
+    transform: scale(1.1);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* --- ANIMATED BACKGROUND BLOBS --- */
+.background { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.6; animation: move 10s infinite alternate; }
+.blob-1 { top: 10%; left: 20%; width: 300px; height: 300px; background: #ffafbd; }
+.blob-2 { bottom: 20%; right: 10%; width: 250px; height: 250px; background: #ffc3a0; animation-delay: 2s; }
+.blob-3 { top: 40%; left: 50%; width: 200px; height: 200px; background: #ffffff; animation-delay: 4s; }
+
+@keyframes move { from { transform: translate(0, 0); } to { transform: translate(20px, -20px); } }
+
+/* --- GLASSMORPHISM CARDS --- */
+.page {
+    position: absolute; width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none; transition: all 0.8s ease; transform: scale(0.9);
+}
+.page.active { opacity: 1; pointer-events: all; transform: scale(1); }
+.page.hidden { display: none; }
+
+.glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 30px;
+    text-align: center;
+    width: 90%; max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto; /* Allow scrolling inside card if content is long */
+}
+
+.script-font { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: #d63384; margin-bottom: 10px; }
+
+/* --- IMAGE HANDLING (Responsive) --- */
+.frame {
+    width: 200px; height: 200px; margin: 0 auto 20px;
+    border-radius: 50%; padding: 5px; background: white;
+    box-shadow: var(--shadow);
+}
+.frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+/* --- POLAROID GALLERY --- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns on mobile */
+    gap: 15px;
+    margin-bottom: 20px;
+}
+@media (min-width: 768px) {
+    .wide-card { max-width: 800px; }
+    .gallery-grid { grid-template-columns: repeat(4, 1fr); } /* 4 columns on desktop */
+}
+
+.polaroid {
+    background: white; padding: 10px 10px 25px 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transform: rotate(-2deg); transition: transform 0.3s;
+}
+.polaroid:nth-child(even) { transform: rotate(2deg); }
+.polaroid:hover { transform: scale(1.1) rotate(0); z-index: 10; }
+.polaroid img { width: 100%; height: 120px; object-fit: cover; }
+.polaroid p { margin: 5px 0 0; font-family: 'Dancing Script', cursive; font-size: 1.2rem; color: #555; }
+
+/* --- BUTTONS --- */
+.nav-btn {
+    background: white; border: none; padding: 12px 30px;
+    border-radius: 50px; font-weight: 800; color: #d63384;
+    cursor: pointer; box-shadow: 0 5px 15px rgba(214, 51, 132, 0.2);
+    transition: transform 0.2s;
+}
+.nav-btn:hover { transform: translateY(-3px); }
+
+/* --- LETTER PAPER --- */
+.paper {
+    background: #fffdf0; padding: 20px; border-radius: 5px;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+    font-family: 'Courier New', monospace; text-align: left;
+    min-height: 200px; line-height: 1.6;
+}
+
+/* --- GIFT BOX ANIMATION --- */
+.gift-box-container { cursor: pointer; margin-top: 30px; animation: bounce 2s infinite; }
+.gift-box { font-size: 5rem; position: relative; display: inline-block; }
+.gift-box::before { content: '🎁'; display: block; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* --- CANDLE & CAKE --- */
+.cake { font-size: 5rem; position: relative; display: inline-block; }
+.cake::before { content: '🎂'; }
+.flame {
+    width: 20px; height: 30px; background: orange; border-radius: 50% 50% 20% 20%;
+    position: absolute; top: 5px; left: 50%; transform: translateX(-50%);
+    animation: flicker 0.3s infinite alternate;
+}
+@keyframes flicker { from { opacity: 1; } to { opacity: 0.8; transform: translateX(-50%) scale(0.9); } }
+
+.hidden-msg { opacity: 0; transition: opacity 2s; color: #d63384; margin-top: 20px; }
+.show { opacity: 1; }
+
+/* --- MUSIC WIDGET --- */
+.music-player {
+    position: fixed; top: 20px; right: 20px; z-index: 100;
+    background: rgba(255,255,255,0.8); padding: 10px 20px;
+    border-radius: 30px; display: flex; align-items: center; gap: 10px;
+    backdrop-filter: blur(5px); box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+#music-btn { border: none; background: #d63384; color: white; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; }
+.music-text { font-size: 0.8rem; font-weight: 600; display: none; }
+@media(min-width: 768px) { .music-text { display: block; } }
+
+/* --- MEMORIES PAGE SPECIFIC --- */
+
+/* Intro text under the header */
+.memory-intro {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* The Grid Container - Vertical Scroll Logic */
+.gallery-grid {
+    display: grid;
+    /* Mobile: 1 Column (Big, vertical scroll) */
+    grid-template-columns: 1fr; 
+    gap: 20px;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+/* Desktop: 2 Columns for better use of space */
+@media (min-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Polaroid Styling Updates */
+.polaroid {
+    background: white;
+    padding: 15px 15px 40px 15px; /* Extra bottom padding for "handwritten" look */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 4px;
+    transition: transform 0.3s;
+    position: relative;
+}
+
+.polaroid:hover {
+    transform: scale(1.02);
+    z-index: 5;
+}
+
+/* Image inside polaroid */
+.polaroid img {
+    width: 100%;
+    height: auto; /* Let height adjust naturally based on image */
+    min-height: 200px;
+    object-fit: cover;
+    border-radius: 2px;
+    border: 1px solid #eee;
+}
+
+/* Caption Text below image */
+.polaroid p {
+    margin-top: 15px;
+    font-family: 'Dancing Script', cursive; /* Handwritten font */
+    font-size: 1.4rem;
+    color: #444;
+    line-height: 1.2;
+}
+
+/* --- CUSTOM SCROLLBAR (Make it look invisible/clean) --- */
+.glass-card::-webkit-scrollbar {
+    width: 8px;
+}
+.glass-card::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+.glass-card::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.4); 
+    border-radius: 10px;
+}
+.glass-card::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.6); 
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Masooma ✨</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Nunito:wght@300;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="music-player">
+        <button id="music-btn" onclick="toggleMusic()">
+            <i class="fas fa-play" id="play-icon"></i>
+        </button>
+        <span class="music-text">Play "Birthday Song"</span>
+        <audio id="bg-music" loop-preload="auto">
+            <source src="assets/song.mp3" type="audio/mp3">
+        </audio>
+    </div>
+
+    <section id="page-intro" class="page active">
+        <div class="glass-card center-box">
+            <h1>Hey Masooma!</h1>
+            <p>Ya Apka bahi ki taraf a small gift🥳🥳😍🥹😍.</p>
+            <div class="gift-box-container" onclick="openGift()">
+                <div class="gift-box">
+                    <div class="lid"></div>
+                    <div class="box"></div>
+                    <div class="ribbon"></div>
+                </div>
+                <p class="tap-hint">Tap to open 🎁</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="page-home" class="page hidden">
+        <div class="glass-card hero-card">
+            <h1 class="script-font">Happy Birthday Princess 👑</h1>
+            
+            <div class="frame">
+                <img src="assets/photo2.jpeg" alt="Masooma" onerror="this.src='https://via.placeholder.com/300'">
+            </div>
+            
+            <p>Welcome to apka bahiyaa ka digital world ma jo sirf tumhara liya ha 😍😍😍.</p>
+            <button class="nav-btn" onclick="nextPage('page-memories')">Chalo kch memories daik lata ha ok da🥹😍🥳 <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </section>
+
+    <section id="page-memories" class="page hidden">
+        <div class="glass-card wide-card">
+            <button class="back-btn" onclick="nextPage('page-home')">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+
+            <h2>📸 Our Journey</h2>
+            
+            <p class="memory-intro">
+                har waqat larna aur eating ka ilwa humara pas zyada
+                kch ha nhi😅😂🤣likn kch jaga pa you were not annoying.😉
+            </p>
+
+            <div class="gallery-grid">
+                
+                <div class="polaroid">
+                    <img src="assets/photo8.jpeg" alt="Memory" onerror="this.src='https://via.placeholder.com/300'">
+                    <p>haha😅😂 jub ap sach ma choti ti (Baby days) 🍼
+                        But your absolutely adorable😍🥹
+                    ma nhi ta par but now when i am looking to you 
+                    tum muja asa he dikti hu 😍🥹</p>
+                    </p>
+                </div>
+
+                <div class="polaroid">
+                    <img src="assets/photo6.jpeg" alt="Memory" onerror="this.src='https://via.placeholder.com/300'">
+                    <p>Remember this trip? haha😅😂jaha hum na sab ko bola ta ka we are brother sister
+                        .and the boy said you both looking same😍🥹  ✈️</p>
+                </div>
+
+                <div class="polaroid">
+                    <img src="assets/photo5.jpeg" alt="Memory" onerror="this.src='https://via.placeholder.com/300'">
+                    <p>ya Memory ma kabi bol nhi sakta through this pic we done a great job together 😍🥹
+                        And i love this pic alot .inshallah hum isi tarha hamesha saath rahy gy 👫  
+                    </p>
+                </div>
+
+                <div class="polaroid">
+                    <img src="assets/photo4.jpeg" alt="Memory" onerror="this.src='https://via.placeholder.com/300'">
+                    <p>Your "Fashion Icon" phase 🕶️.I cant beleive mari itniiii pyari behn ha 
+                        And mari fashion designer(kiya pehno aj 😅😂🤣)  . 
+                    </p>
+                </div>
+
+                <div class="polaroid">
+                    <img src="assets/photo9.jpeg" alt="Memory" onerror="this.src='https://via.placeholder.com/300'">
+                    <p>haha😅😂 do to less pic i have again i came to food pictures 
+                        its okk mari behn ko khana bohat pasand ha 🥘🍲🍛🍜🍝🍣🍱🍕
+                        inshallah hum jald hi aik sath khana khay gy 🥹😍
+                        tumhara paso sa birthday ki treat 😅😂.
+                    </p>
+                </div>
+
+                <div class="polaroid">
+                    <img src="assets/photo11.jpeg" alt="Memory" onerror="this.src='https://via.placeholder.com/300'">
+                    <p>Apki bahiyaa ka choti choti kushiya 🥹😍.
+                        mujhe boht khusi huti ha when my sakeen happy hoti ha 🥳🥳.
+                        Aur iss pic ka matlab that you are my crime partner in making mischiefs 😅😂🤣.
+                        And you will be forever my little partner in crime 😍🥹.
+                    </p>
+                </div>
+
+            </div>
+
+            <button class="nav-btn" onclick="nextPage('page-letter')">Read Letter <i class="fas fa-envelope-open-text"></i></button>
+        </div>
+    </section>
+
+    <section id="page-letter" class="page hidden">
+        <div class="glass-card letter-card">
+            <button class="back-btn" onclick="nextPage('page-memories')">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+            <h2>💌 To My choti si Sister...</h2>
+            <div class="paper">
+                <p id="typewriter-text"></p>
+            </div>
+            <button class="nav-btn" onclick="nextPage('page-wish')">Final Surprise <i class="fas fa-star"></i></button>
+        </div>
+    </section>
+
+    <section id="page-wish" class="page hidden">
+        <div class="glass-card center-box">
+         <button class="back-btn" onclick="nextPage('page-memories')">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+            <h2>Make a Wish! 🎂</h2>
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="candle">
+                        <div class="flame" id="flame"></div>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-btn special" onclick="blowCandle()">Blow Candle 🌬️</button>
+            <h3 id="final-msg" class="hidden-msg">Remember apka bahi humesha apka saat huga ❤️
+                no matter what happens.And at last many many happy returns of the day🥳🥳😍.
+            </h3>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
